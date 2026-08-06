@@ -6,6 +6,10 @@ import com.sedmelluq.discord.lavaplayer.source.AudioSourceManagers;
 import de.maxhenkel.voicechat.api.Group;
 import dev.klash.simpleVoiceChatMusic.SimpleVoiceChatMusic;
 import dev.lavalink.youtube.YoutubeAudioSourceManager;
+import dev.lavalink.youtube.clients.AndroidVr;
+import dev.lavalink.youtube.clients.Music;
+import dev.lavalink.youtube.clients.Web;
+import dev.lavalink.youtube.clients.WebEmbedded;
 import org.bukkit.Server;
 
 import java.util.HashMap;
@@ -23,14 +27,24 @@ public class MusicManager {
         // allow hotswapping EQ levels
         this.playerManager.getConfiguration().setFilterHotSwapEnabled(true);
 
+        // YoutubeAudioSourceManager must be registered BEFORE registerRemoteSources: the
+        // latter's HttpAudioSourceManager claims any http/https URL (including YouTube
+        // playlist URLs), fails to parse the HTML as audio, and throws before
+        // YoutubeAudioSourceManager ever gets a chance to handle it.
+        // Client identities: AndroidVr avoids YouTube's player-script cipher extraction
+        // (which the Tv/TvHtml5Embedded clients need and this library version can't parse),
+        // and is accepted by YouTube's Innertube player API where Ios/Web alone were
+        // rejected with HTTP 400 in testing.
+        YoutubeAudioSourceManager ytSourceManager = new YoutubeAudioSourceManager(
+                new Music(), new AndroidVr(), new Web(), new WebEmbedded()
+        );
+        this.playerManager.registerSourceManager(ytSourceManager);
+
         AudioSourceManagers.registerRemoteSources(
                 this.playerManager,
                 // we will load v2 of yt music player
                 com.sedmelluq.discord.lavaplayer.source.youtube.YoutubeAudioSourceManager.class
         );
-
-        YoutubeAudioSourceManager ytSourceManager = new YoutubeAudioSourceManager();
-        this.playerManager.registerSourceManager(ytSourceManager);
         SimpleVoiceChatMusic.LOGGER.info("Loaded all sources!");
     }
 
