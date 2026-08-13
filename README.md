@@ -5,6 +5,32 @@ _This mod is a **port** of the [Simple Voice Chat Music](https://modrinth.com/mo
 Enjoy music with your friends on a Paper server. This mod allows you to stream youtube, spotify, soundcloud, bandcamp, vimeo, twitch, mp3, flac, wav, m3u, and more into SimpleVoiceChat groups.
 Powered by the lightweight [lavaplayer](https://github.com/lavalink-devs/lavaplayer) library.
 
+## Requires
+
+**Simple Voice Chat** (the actual voice chat plugin/mod) must be installed
+and running, this plugin streams *into* its voice groups, it has no
+functionality on its own without it.
+
+## This fork
+
+This is a `gh repo fork` of
+[GavinGoGaming/SimpleVoiceChatMusic](https://github.com/GavinGoGaming/SimpleVoiceChatMusic),
+kept as a real fork for proper attribution rather than reconstructed from
+a decompiled jar. Fixes applied on top of upstream: registering
+`YoutubeAudioSourceManager` before the generic HTTP source manager (which
+otherwise claims YouTube URLs first and fails to parse them),
+switching to the `AndroidVr` YouTube client identity (avoids
+player-script cipher extraction issues other client identities hit),
+actually queueing every track in a loaded playlist instead of discarding
+all but the first, and tracking the plugin version via
+`${project.version}` instead of a hardcoded string.
+
+## Permissions
+
+`simplevoicechatmusic.music` (all `/music` commands) defaults to `true`
+in this plugin's own `plugin.yml`, also granted explicitly in LuckPerms
+for consistency with how every other plugin here is handled.
+
 ## Commands
 
 String args like `<song>` do not need quotes around them due to this version just joining args instead of using brigadier.
