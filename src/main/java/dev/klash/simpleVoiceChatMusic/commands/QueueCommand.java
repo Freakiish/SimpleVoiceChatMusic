@@ -28,17 +28,17 @@ public class QueueCommand implements Command {
             BlockingQueue<AudioTrack> tracks = gm.getQueue();
 
             if (currentTrack != null) {
-                text.append(Text.literal("Current: ").append(ModUtils.trackInfo(currentTrack.getInfo())).append(Text.literal("\n")));
+                text = text.append(Text.literal("Current: ").append(ModUtils.trackInfo(currentTrack.getInfo())).append(Text.literal("\n")));
             }
 
             AudioTrack[] tracksArr = tracks.toArray(AudioTrack[]::new);
             for (int i = 0; i < tracksArr.length; i++) {
                 AudioTrack track = tracksArr[i];
-                text.append(Text.literal(i + ". ").append(ModUtils.trackInfo(track.getInfo())).append(Text.literal("\n")));
+                text = text.append(Text.literal(i + ". ").append(ModUtils.trackInfo(track.getInfo())).append(Text.literal("\n")));
             }
 
             if (PlainTextComponentSerializer.plainText().serialize(text).isBlank()) {
-                text.append(Text.literal("No songs in the queue."));
+                text = text.append(Text.literal("No songs in the queue."));
             }
 
             result.source().sendMessage(
