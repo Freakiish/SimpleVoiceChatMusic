@@ -67,4 +67,4 @@ This plugin was lightly tested, but heres some bugs I've found so far:
 ## Credits
 
 The original mod was created by @ItzDerok - check out the original mod via the link at the top of this readme. 
-@GavinGoGaming had gotten permission to port the mod to Paper using SVC's bukkit api [here](https://github.com/ItzDerock/simplevoicechat-music/issues/7) and @MrTronMan has kept up the plugin with spotify fixes.
+@GavinGoGaming had gotten permission to port the mod to Paper using SVC's bukkit api [here](https://github.com/ItzDerock/simplevoicechat-music/issues/7) and @MrTronMan has kept up the plugin with spotify fixes. @Freakiish is using this fork for testing alternative methods of audio listening and creative solutions to music providers blocking our currently available methods.
